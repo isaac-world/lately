@@ -59,7 +59,7 @@ Vite prints the local URL. The page shows the Lately name and a short descriptio
 ## Checks
 
 ```bash
-dotnet format Lately.sln --verify-no-changes
+dotnet format Lately.slnx --verify-no-changes
 dotnet test
 cd src/lately-web
 npm run lint
