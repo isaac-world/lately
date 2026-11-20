@@ -101,6 +101,28 @@ Do not invent a different stack. Prefer low operational cost. Do not lock a paid
 
 Lately is a separate product from Sendify. Do not put Lately code or docs into the Sendify repository. Do not change Sendify while working on Lately. Do not copy Sendify source into this repository.
 
+## UI and UX
+
+- Keep Tailwind CSS with a small set of design tokens defined once in `src/lately-web/src/index.css` and listed in `docs/design/tokens.md`. Do not add a large component library (MUI, Fluent UI React, Material Web).
+- Lately has its own colors. Do not copy Sendify's brand colors or token values.
+- The UI is English only for v1. Do not add a language switcher or translations unless Samir asks.
+- One compact top bar row: logo on the leading side, account menu on the trailing side. On narrow screens, navigation collapses into a menu.
+- One clear primary action per screen, shown as a filled button.
+- Minimum touch target 48px. Text fields use 16px text.
+- Mobile web first: check every screen at about 390px and 1280px wide, and attach screenshots to UI pull requests.
+- Every list has loading, empty, and error states.
+- Menus, lists, and forms work with a keyboard and a screen reader, with visible labels and focus rings.
+- Use CSS logical properties instead of hard-coded left/right.
+- Follow Material 3, Apple HIG, and Fluent conventions where they agree.
+
+## Sign-in
+
+Samir decided the sign-in methods on 2026-11-21 (issue #9).
+
+- For now, sign-in methods are email, Google, and Apple only.
+- No phone or SMS sign-in.
+- The email method (password or magic link) and the library are still to be designed in the accounts epic. Do not implement authentication until that design is done.
+
 ## Repository
 
 - Product: Lately
@@ -130,7 +152,6 @@ Prefer low operational cost. Do not add vendors, hosting, or other paid services
 
 Track these as GitHub issues. Do not close them by guessing:
 
-- Authentication method
 - Which catalog or search source(s) to use for title matches, links, and posters
 - Exact auto-expire window for movies and music ("a couple of days")
 
