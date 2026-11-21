@@ -4,6 +4,79 @@ Lately is a social app where friends share what they are watching, reading, play
 
 Media types: music, movies, TV series, games, and books.
 
+This repository is the v1 scaffold: an ASP.NET Core API, a React web app, and local PostgreSQL. Accounts, profiles, follow, search, and auto-expire are not implemented yet.
+
 Project instructions are in [AGENTS.md](AGENTS.md).
+
+## Stack
+
+- API: C# / ASP.NET Core on .NET 10 (LTS), Clean Architecture
+- Web: React, TypeScript, Vite, Tailwind CSS, Zustand, React Router v6, TanStack Query
+- Database: PostgreSQL with EF Core. Add the first code-first migration when there is a real model.
+- Local database: Docker Compose
+- CI: GitHub Actions on pull requests
+- Planned job runner: Hangfire, not wired yet
+
+## Prerequisites
+
+- .NET SDK 10, matching [global.json](global.json)
+- Node.js 22
+- Docker, for local PostgreSQL
+
+## Local PostgreSQL
+
+From the repository root:
+
+```bash
+docker compose up -d
+```
+
+The local connection string is in [.env.example](.env.example) and [src/Lately.Api/appsettings.Development.json](src/Lately.Api/appsettings.Development.json). That password is only for the local Docker database. Do not commit a real `.env` file.
+
+`dotnet run` reads the Development connection string. Set `ConnectionStrings__DefaultConnection` to override it.
+
+## API
+
+```bash
+dotnet run --project src/Lately.Api
+```
+
+The API listens on http://localhost:5080.
+
+- `GET /health`
+- `GET /api/v1/health`
+
+## Web
+
+```bash
+cd src/lately-web
+npm install
+npm run dev
+```
+
+Vite prints the local URL. The page shows the Lately name and a short description.
+
+## Checks
+
+```bash
+dotnet format Lately.slnx --verify-no-changes
+dotnet test
+cd src/lately-web
+npm run lint
+npm run build
+```
+
+## Layout
+
+```
+src/Lately.Domain
+src/Lately.Application
+src/Lately.Infrastructure
+src/Lately.Api
+src/lately-web
+tests/Lately.Domain.Tests
+tests/Lately.Application.Tests
+tests/Lately.Api.Tests
+```
 
 https://github.com/isaac-world/lately

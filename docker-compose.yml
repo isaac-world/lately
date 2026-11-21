@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: lately
+      POSTGRES_PASSWORD: lately
+      POSTGRES_DB: lately
+    # Postgres 18 stores its data directory under this path.
+    volumes:
+      - lately_postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lately -d lately"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  lately_postgres:

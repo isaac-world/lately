@@ -85,11 +85,43 @@ Do not build these unless Samir asks later:
 
 ## Technical stack
 
-The technical stack is **not decided**.
+Lately v1 uses the same technologies as Sendify v1.
 
-Do not invent a stack, framework, language, libraries, cloud vendor, CI, Docker setup, or a folder layout for application code. Do not copy Sendify's stack (C#, ASP.NET, React, MAUI, or anything else from that product).
+- API: C# / ASP.NET Core on the latest .NET LTS (.NET 10), Clean Architecture (Domain → Application → Infrastructure → API)
+- API style: RESTful JSON, versioned under `/api/v1/`
+- Web: React + TypeScript, Tailwind CSS, Zustand, React Router v6, TanStack Query, Vite. This web app is Lately v1. Do not add native mobile projects (Android, iOS, MAUI, Expo, or other mobile apps).
+- Database: PostgreSQL, EF Core with code-first migrations
+- Local dev: Docker Compose for PostgreSQL
+- CI: GitHub Actions
+- Planned job runner: Hangfire. It is not wired yet. Later auto-expire work should use it. Do not pick the expire window until that open question is decided.
 
-Samir will decide the stack. When that choice is made, prefer low operational cost. Until then, track the stack as an open question.
+Sendify v1 is C# / ASP.NET Core + React. Sendify does not use MAUI. Sendify later plans two native apps (Kotlin + Jetpack Compose, and Swift + SwiftUI). Do not copy those native apps into Lately.
+
+Do not invent a different stack. Prefer low operational cost. Do not lock a paid cloud vendor unless Samir chooses one.
+
+Lately is a separate product from Sendify. Do not put Lately code or docs into the Sendify repository. Do not change Sendify while working on Lately. Do not copy Sendify source into this repository.
+
+## UI and UX
+
+- Keep Tailwind CSS with a small set of design tokens defined once in `src/lately-web/src/index.css` and listed in `docs/design/tokens.md`. Do not add a large component library (MUI, Fluent UI React, Material Web).
+- Lately has its own colors. Do not copy Sendify's brand colors or token values.
+- The UI is English only for v1. Do not add a language switcher or translations unless Samir asks.
+- One compact top bar row: logo on the leading side, account menu on the trailing side. On narrow screens, navigation collapses into a menu.
+- One clear primary action per screen, shown as a filled button.
+- Minimum touch target 48px. Text fields use 16px text.
+- Mobile web first: check every screen at about 390px and 1280px wide, and attach screenshots to UI pull requests.
+- Every list has loading, empty, and error states.
+- Menus, lists, and forms work with a keyboard and a screen reader, with visible labels and focus rings.
+- Use CSS logical properties instead of hard-coded left/right.
+- Follow Material 3, Apple HIG, and Fluent conventions where they agree.
+
+## Sign-in
+
+Samir decided the sign-in methods on 2026-11-21 (issue #9).
+
+- For now, sign-in methods are email, Google, and Apple only.
+- No phone or SMS sign-in.
+- The email method (password or magic link) and the library are still to be designed in the accounts epic. Do not implement authentication until that design is done.
 
 ## Repository
 
@@ -114,16 +146,14 @@ Use GitHub Flow.
 
 ## Cost philosophy
 
-Prefer low operational cost when planning later work and when the stack is chosen. Do not add vendors, hosting, or other services before Samir has chosen them. Do not choose a stack in this repository's docs.
+Prefer low operational cost. Do not add vendors, hosting, or other paid services before Samir has chosen them. Do not lock a paid cloud vendor in the docs or in code.
 
 ## Open questions
 
 Track these as GitHub issues. Do not close them by guessing:
 
-- Authentication method
 - Which catalog or search source(s) to use for title matches, links, and posters
 - Exact auto-expire window for movies and music ("a couple of days")
-- Technical stack
 
 ## Definition of done
 
