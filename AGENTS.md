@@ -155,6 +155,16 @@ Track these as GitHub issues. Do not close them by guessing:
 - Which catalog or search source(s) to use for title matches, links, and posters
 - Exact auto-expire window for movies and music ("a couple of days")
 
+## Documentation
+
+Architecture decisions, diagrams, and guides live in `docs/`. The index is [docs/architecture/README.md](docs/architecture/README.md). It lists every ADR, diagram, and guide, with one line each.
+
+- A pull request that changes a decision, a setup step, or the data model adds or updates the matching ADR or guide in the same pull request.
+- [docs/architecture/README.md](docs/architecture/README.md) stays a complete index. Add or rename an entry in that index in the same pull request.
+- Record only decisions that were made. Leave open questions as GitHub issues, and list them in the index until Samir decides them.
+
+Setup steps are in [docs/guides/local-development.md](docs/guides/local-development.md). Workflow is in [docs/guides/onboarding.md](docs/guides/onboarding.md). Deployment status is in [docs/guides/deployment.md](docs/guides/deployment.md).
+
 ## Definition of done
 
 A change is done when:
@@ -162,7 +172,7 @@ A change is done when:
 - The MVP requirements it touches are met
 - Nothing from "Out of scope" was added
 - Tests pass if tests exist for that change
-- Docs are updated when behavior described in this file changes
+- Docs are updated when behavior described in this file changes, and when a decision, setup step, or data model changes (see Documentation)
 - The change is in a pull request, and Samir has reviewed it before it is merged
 
 Do not merge unless Samir merges it himself or clearly asks for the merge.

@@ -8,6 +8,13 @@ This repository is the v1 scaffold: an ASP.NET Core API, a React web app, and lo
 
 Project instructions are in [AGENTS.md](AGENTS.md).
 
+## Docs
+
+- [Architecture](docs/architecture/README.md) — ADRs, C4 diagrams, the planned data-model sketch, and the guide index
+- [Local development](docs/guides/local-development.md)
+- [Onboarding](docs/guides/onboarding.md)
+- [Deployment](docs/guides/deployment.md)
+
 ## Stack
 
 - API: C# / ASP.NET Core on .NET 10 (LTS), Clean Architecture
