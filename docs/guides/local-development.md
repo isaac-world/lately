@@ -56,7 +56,7 @@ Vite prints the local URL. The page shows the Lately name and a short descriptio
 | `npm run build` | `tsc -b` and `vite build` |
 | `npm run preview` | Serves the production build |
 
-The web app is not a project inside `Lately.slnx`. Pull-request CI runs `npm ci`, then `npm run lint` and `npm run build`, from `src/lately-web`.
+The web app is not a project inside `Lately.slnx`. Pull-request CI ([`.github/workflows/pr.yml`](../../.github/workflows/pr.yml)) runs `npm ci`, then `npm run lint` and `npm run build`, from `src/lately-web`.
 
 ## Checks
 
