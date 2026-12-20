@@ -2,18 +2,24 @@
 
 - Status: Accepted
 - Date: 2026-11-21
+- Updated: 2026-12-20
 - Issues: [#41](https://github.com/isaac-world/lately/issues/41), [#42](https://github.com/isaac-world/lately/issues/42)
 
 ## Context
 
-Every Lately screen (sign-in, profile, follow, and add-item search) should share one layout, one spacing scale, and the same accessibility basics. Epic [#41](https://github.com/isaac-world/lately/issues/41) sets those rules. The approach follows the same kind of review that shaped another product's web app, and it does not copy that product's code or brand. The rules are in `AGENTS.md` under "UI and UX". Issue [#42](https://github.com/isaac-world/lately/issues/42) is the task that still has to put the tokens and the app shell in place.
+Every Lately screen (sign-in, profile, follow, and add-item search) should share one layout, one spacing scale, and the same accessibility basics. Epic [#41](https://github.com/isaac-world/lately/issues/41) sets those rules. The approach follows the same kind of review that shaped another product's web app, and it does not copy that product's code or brand. The rules are in `AGENTS.md` under "UI and UX". Issue [#42](https://github.com/isaac-world/lately/issues/42) is the task that puts the tokens and the app shell in place.
+
+On 2026-12-20 Samir approved the brand slice of that issue: the Dusk palette, Bricolage Grotesque for headlines, Figtree for body text, and the Fresh arc logo.
 
 ## Decision
 
 The web UI uses Tailwind CSS and a small set of design tokens.
 
 - Tokens are defined once in `src/lately-web/src/index.css` and listed in `docs/design/tokens.md`.
-- Lately has its own colors.
+- Lately has its own colors. The approved palette is Dusk, with light and dark values.
+- Headlines use Bricolage Grotesque. Body text uses Figtree at 16px. Both fonts are self-hosted from `@fontsource` packages (SIL Open Font License).
+- The logo mark is Fresh arc. Icon and wordmark SVGs live in `src/lately-web/public`, with light and dark variants. The icon is the favicon.
+- Dark colors follow `prefers-color-scheme: dark`, the same condition as the existing Tailwind `dark:` variant. There is no theme toggle.
 - One compact top bar row: logo on the leading side, account menu on the trailing side. On narrow screens, navigation collapses into a menu.
 - One clear primary action per screen, shown as a filled button.
 - Minimum touch target 48px. Text fields use 16px text.
@@ -29,10 +35,12 @@ The UI language is [ADR 0005](adr-0005-ui-language.md).
 
 - A large component library, such as MUI, Fluent UI React, or Material Web.
 - Copying Sendify's brand colors or token values.
+- Loading Bricolage Grotesque or Figtree from an external font CDN.
 
 ## Consequences
 
-- Feature screens use the tokens and the shell from issue [#42](https://github.com/isaac-world/lately/issues/42). That issue is still open. `src/lately-web/src/index.css` currently only imports Tailwind, and `docs/design/tokens.md` is not in the repo yet.
+- Feature screens use the tokens in `src/lately-web/src/index.css` and the list in `docs/design/tokens.md`.
+- The rest of issue [#42](https://github.com/isaac-world/lately/issues/42) is still open: the account menu, the reduced sign-in shell, and the remaining type, spacing, radius, and touch-target tokens.
 - UI pull requests include screenshots at about 390px and 1280px wide.
 - Do not add a component library to speed up a screen. Extend the tokens instead.
 - Sendify code, brand colors, and token values stay out of this repository.

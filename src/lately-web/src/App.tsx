@@ -1,4 +1,5 @@
-import { Route, Routes } from 'react-router-dom'
+import { Link, Route, Routes } from 'react-router-dom'
+import { Logo } from './Logo.tsx'
 import { useShellStore } from './shellStore.ts'
 
 export default function App() {
@@ -6,20 +7,34 @@ export default function App() {
   const description = useShellStore((state) => state.description)
 
   return (
-    <Routes>
-      <Route
-        path="/"
-        element={
-          <main className="flex min-h-svh flex-col justify-center bg-neutral-50 px-6 py-16 text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
-            <div className="mx-auto w-full max-w-xl">
-              <h1 className="text-4xl font-semibold tracking-tight">{name}</h1>
-              <p className="mt-4 text-lg leading-relaxed text-neutral-600 dark:text-neutral-300">
-                {description}
-              </p>
-            </div>
-          </main>
-        }
-      />
-    </Routes>
+    <div className="flex min-h-svh flex-col bg-bg text-text">
+      <header className="border-b border-border bg-surface">
+        <div className="mx-auto flex min-h-12 w-full max-w-5xl items-center px-4">
+          <Link
+            to="/"
+            className="inline-flex min-h-12 items-center rounded-sm text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            <Logo />
+          </Link>
+        </div>
+      </header>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <main className="flex flex-1 flex-col justify-center px-6 py-16">
+              <div className="mx-auto w-full max-w-xl">
+                <h1 className="font-display text-4xl font-semibold tracking-tight">
+                  {name}
+                </h1>
+                <p className="mt-4 text-base leading-relaxed text-muted">
+                  {description}
+                </p>
+              </div>
+            </main>
+          }
+        />
+      </Routes>
+    </div>
   )
 }

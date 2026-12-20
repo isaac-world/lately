@@ -1,1 +1,60 @@
 @import 'tailwindcss';
+@import '@fontsource/figtree/latin-400.css';
+@import '@fontsource/figtree/latin-600.css';
+@import '@fontsource/bricolage-grotesque/latin-600.css';
+
+@theme {
+  --font-sans: 'Figtree', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+
+  --color-bg: #faf9f7;
+  --color-surface: #ffffff;
+  --color-text: #1d1b20;
+  --color-muted: #5e5a66;
+  --color-accent: #5445d8;
+  --color-accent-contrast: #ffffff;
+  --color-border: #e3e0e8;
+  --color-border-strong: #8a8693;
+  --color-success: #17724a;
+  --color-warning: #8a5a00;
+  --color-error: #b3261e;
+  --color-status-impressed: #8f5f00;
+  --color-status-into-now: #0b63b8;
+  --color-status-planning: #5e6476;
+}
+
+:root {
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #111113;
+    --color-surface: #1b1b1f;
+    --color-text: #f3f1f6;
+    --color-muted: #a9a5b3;
+    --color-accent: #a79bff;
+    --color-accent-contrast: #15112e;
+    --color-border: #2d2c33;
+    --color-border-strong: #7c7885;
+    --color-success: #5fd39a;
+    --color-warning: #f0bc4e;
+    --color-error: #ff8a80;
+    --color-status-impressed: #f0bc4e;
+    --color-status-into-now: #6db8ff;
+    --color-status-planning: #a9b0c2;
+  }
+}
+
+html {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+body {
+  min-height: 100svh;
+  font-size: 1rem;
+  line-height: 1.5;
+}

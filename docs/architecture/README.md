@@ -13,7 +13,7 @@ Diagrams use Mermaid in Markdown. A new decision goes in `adr-NNNN-title.md` and
 | [ADR 0003 — Solution file format](adr-0003-solution-file-format.md) | `Lately.slnx`, the .NET 10 default |
 | [ADR 0004 — Sign-in methods](adr-0004-sign-in-methods.md) | Email, Google, and Apple for now |
 | [ADR 0005 — UI language](adr-0005-ui-language.md) | English only for v1 |
-| [ADR 0006 — UI approach](adr-0006-ui-approach.md) | Tailwind, a small token set, and Lately's own colors |
+| [ADR 0006 — UI approach](adr-0006-ui-approach.md) | Tailwind, Dusk tokens, self-hosted fonts, and the Fresh arc logo |
 
 ## Diagrams
 
@@ -22,6 +22,12 @@ Diagrams use Mermaid in Markdown. A new decision goes in `adr-NNNN-title.md` and
 | [C4 context](c4-context.md) | Members, Lately, and the sign-in providers |
 | [C4 containers](c4-containers.md) | Web app, API, PostgreSQL, and the future job runner |
 | [Entity-relationship diagram](erd.md) | Planned v1 shape for User, Follow, and Item. No entities exist in code yet |
+
+## Design
+
+| Doc | What it covers |
+| --- | --- |
+| [Design tokens](../design/tokens.md) | Dusk colors, type, Fresh arc logo, and contrast notes |
 
 ## Guides
 

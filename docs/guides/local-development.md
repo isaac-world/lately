@@ -47,7 +47,7 @@ npm install
 npm run dev
 ```
 
-Vite prints the local URL. The page shows the Lately name and a short description.
+Vite prints the local URL. The page shows the Fresh arc logo in the top bar, the Lately name, and a short description. Colors follow the Dusk tokens in light or dark appearance.
 
 | Script | What it does |
 | --- | --- |
