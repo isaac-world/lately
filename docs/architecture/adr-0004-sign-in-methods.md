@@ -2,11 +2,12 @@
 
 - Status: Accepted
 - Date: 2026-11-21
-- Issues: [#9](https://github.com/isaac-world/lately/issues/9), [#2](https://github.com/isaac-world/lately/issues/2)
+- Updated: 2026-12-20
+- Issues: [#9](https://github.com/isaac-world/lately/issues/9), [#2](https://github.com/isaac-world/lately/issues/2), [#17](https://github.com/isaac-world/lately/issues/17)
 
 ## Context
 
-People need an account before they can have a profile. Issue [#9](https://github.com/isaac-world/lately/issues/9) asked how they create that account and sign in, and it blocked the accounts epic. On 2026-11-21 Samir chose the methods. The accounts epic ([#2](https://github.com/isaac-world/lately/issues/2)) still has to design the email flow and pick a library before any sign-in code is written.
+People need an account before they can have a profile. Issue [#9](https://github.com/isaac-world/lately/issues/9) asked how they create that account and sign in, and it blocked the accounts epic. On 2026-11-21 Samir chose the methods. On 2026-12-20 he chose the email method and the library for epic [#2](https://github.com/isaac-world/lately/issues/2).
 
 ## Decision
 
@@ -14,22 +15,21 @@ For now, sign-in methods are email, Google, and Apple only.
 
 Phone numbers and SMS are not sign-in methods.
 
-Two parts of email sign-in are still open, and they stay in epic [#2](https://github.com/isaac-world/lately/issues/2):
+Email sign-in uses a password.
 
-- The email method: a password, or a magic link / one-time emailed code.
-- The library. One example is ASP.NET Core Identity with external Google and Apple logins. Another option is allowed. Keep operational cost low, and do not add a paid vendor unless Samir chooses one.
+The library is ASP.NET Core Identity. Google and Apple come later as external logins on that same library. Keep operational cost low, and do not add a paid vendor.
 
-Do not implement authentication until that design is done.
+Issue [#17](https://github.com/isaac-world/lately/issues/17) stores the User and Profile model on Identity and EF Core. Sign-up, sign-in, and profile screens stay in [#14](https://github.com/isaac-world/lately/issues/14), [#15](https://github.com/isaac-world/lately/issues/15), and [#16](https://github.com/isaac-world/lately/issues/16).
 
 ## Alternatives considered
 
 - Phone or SMS sign-in. Samir decided against it on 2026-11-21.
-
-Password versus magic link, and the choice of library, were not decided. They are not rejected alternatives.
+- Magic link or a one-time emailed code. Samir chose a password on 2026-12-20.
+- A different auth library. Samir chose ASP.NET Core Identity on 2026-12-20.
 
 ## Consequences
 
-- Sign-in screens, when they are built, offer email, Google, and Apple.
+- Sign-in screens, when they are built, offer email and password, Google, and Apple.
 - No phone number field and no SMS provider are part of v1 sign-in.
-- The API and web app do not depend on an auth library yet. Adding one is part of epic [#2](https://github.com/isaac-world/lately/issues/2), in the pull request that designs it.
-- The [C4 diagrams](c4-context.md) show Google, Apple, and email as sign-in providers. They do not specify the handshake. That waits on the library choice.
+- The API stores users with ASP.NET Core Identity on PostgreSQL. Password hashes stay in Identity. Google and Apple logins will use Identity's external login tables.
+- The [C4 diagrams](c4-context.md) show Google, Apple, and email as sign-in providers. They do not specify the handshake. That belongs with the sign-in stories.

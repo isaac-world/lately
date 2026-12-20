@@ -121,7 +121,8 @@ Samir decided the sign-in methods on 2026-11-21 (issue #9).
 
 - For now, sign-in methods are email, Google, and Apple only.
 - No phone or SMS sign-in.
-- The email method (password or magic link) and the library are still to be designed in the accounts epic. Do not implement authentication until that design is done.
+- Email sign-in uses a password. The library is ASP.NET Core Identity. Google and Apple come later as external logins on that library.
+- Sign-up, sign-in, and profile screens stay in issues #14, #15, and #16. Do not add those flows in a model-only change.
 
 ## Repository
 
