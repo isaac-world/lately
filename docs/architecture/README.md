@@ -29,7 +29,7 @@ Diagrams use Mermaid in Markdown. A new decision goes in `adr-NNNN-title.md` and
 | --- | --- |
 | [Local development](../guides/local-development.md) | Docker Compose Postgres, `Lately.slnx`, the web app, and health endpoints |
 | [Onboarding](../guides/onboarding.md) | Repository layout, GitHub Flow, commits, and who merges |
-| [Deployment](../guides/deployment.md) | Deployment is not decided. No host is named |
+| [Deployment](../guides/deployment.md) | Deployment is not decided. Pull-request CI is `.github/workflows/pr.yml`. No host is named |
 
 ## Open questions
 

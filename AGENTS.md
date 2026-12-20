@@ -138,7 +138,7 @@ Sendify is a separate product in the same organization: https://github.com/isaac
 
 Use GitHub Flow.
 
-- Do the work in a pull request.
+- Do the work in a pull request. Fill in [.github/pull_request_template.md](.github/pull_request_template.md).
 - Do not merge a pull request unless Samir merges it himself or clearly asks for it to be merged.
 - Recommend [Conventional Commits](https://www.conventionalcommits.org/) (`feat:`, `fix:`, `docs:`, and similar).
 - This repository is private: https://github.com/isaac-world/lately

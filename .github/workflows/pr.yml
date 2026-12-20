@@ -1,52 +1,59 @@
-name: CI
+name: pr
 
 on:
   pull_request:
+    branches: [main]
+
+concurrency:
+  group: pr-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
 
-concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  api:
-    name: API
+  backend:
+    name: backend build and lint
     runs-on: ubuntu-latest
     steps:
-      - name: Check out
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
-      - name: Set up .NET
-        uses: actions/setup-dotnet@v6
+      - uses: actions/setup-dotnet@v4
         with:
           global-json-file: global.json
 
       - name: Restore
         run: dotnet restore Lately.slnx
 
-      - name: Check formatting
+      - name: Build
+        run: dotnet build Lately.slnx --configuration Release --no-restore
+
+      - name: Lint
         run: dotnet format Lately.slnx --verify-no-changes --no-restore
 
-      - name: Build
-        run: dotnet build Lately.slnx --no-restore --configuration Release
+  backend-tests:
+    name: backend tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
 
       - name: Test
-        run: dotnet test Lately.slnx --no-build --configuration Release
+        run: dotnet test Lately.slnx --configuration Release
 
   web:
-    name: Web
+    name: web lint and build
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: src/lately-web
     steps:
-      - name: Check out
-        uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
-      - name: Set up Node
-        uses: actions/setup-node@v7
+      - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
