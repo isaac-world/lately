@@ -1,40 +1,42 @@
-import { Link, Route, Routes } from 'react-router-dom'
-import { Logo } from './Logo.tsx'
-import { useShellStore } from './shellStore.ts'
+import { Suspense, lazy } from 'react'
+import { Route, Routes } from 'react-router-dom'
+import { LoadingState } from './components/LoadingState.tsx'
+import { AppShell } from './layouts/AppShell.tsx'
+import { AuthShell } from './layouts/AuthShell.tsx'
+
+const HomePage = lazy(async () => {
+  const module = await import('./pages/HomePage.tsx')
+  return { default: module.HomePage }
+})
+
+const SignInPage = lazy(async () => {
+  const module = await import('./pages/SignInPage.tsx')
+  return { default: module.SignInPage }
+})
+
+const NotFoundPage = lazy(async () => {
+  const module = await import('./pages/NotFoundPage.tsx')
+  return { default: module.NotFoundPage }
+})
 
 export default function App() {
-  const name = useShellStore((state) => state.name)
-  const description = useShellStore((state) => state.description)
-
   return (
-    <div className="flex min-h-svh flex-col bg-bg text-text">
-      <header className="border-b border-border bg-surface">
-        <div className="mx-auto flex min-h-12 w-full max-w-5xl items-center px-4">
-          <Link
-            to="/"
-            className="inline-flex min-h-12 items-center rounded-sm text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-          >
-            <Logo />
-          </Link>
+    <Suspense
+      fallback={
+        <div className="flex min-h-svh items-center justify-center bg-bg px-4 text-text">
+          <LoadingState label="Loading the page" />
         </div>
-      </header>
+      }
+    >
       <Routes>
-        <Route
-          path="/"
-          element={
-            <main className="flex flex-1 flex-col justify-center px-6 py-16">
-              <div className="mx-auto w-full max-w-xl">
-                <h1 className="font-display text-4xl font-semibold tracking-tight">
-                  {name}
-                </h1>
-                <p className="mt-4 text-base leading-relaxed text-muted">
-                  {description}
-                </p>
-              </div>
-            </main>
-          }
-        />
+        <Route element={<AuthShell />}>
+          <Route path="/sign-in" element={<SignInPage />} />
+        </Route>
+        <Route element={<AppShell />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
       </Routes>
-    </div>
+    </Suspense>
   )
 }
