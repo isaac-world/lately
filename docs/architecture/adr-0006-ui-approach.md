@@ -18,9 +18,11 @@ The web UI uses Tailwind CSS and a small set of design tokens.
 - Tokens are defined once in `src/lately-web/src/index.css` and listed in `docs/design/tokens.md`.
 - Lately has its own colors. The approved palette is Dusk, with light and dark values.
 - Headlines use Bricolage Grotesque. Body text uses Figtree at 16px. Both fonts are self-hosted from `@fontsource` packages (SIL Open Font License).
+- Type uses a 3-step scale: title, body (16px), and label. Spacing uses a 4px scale. Fields use a 12px radius. Buttons use a 20px radius. Touch targets are at least 48px.
 - The logo mark is Fresh arc. Icon and wordmark SVGs live in `src/lately-web/public`, with light and dark variants. The icon is the favicon.
 - Dark colors follow `prefers-color-scheme: dark`, the same condition as the existing Tailwind `dark:` variant. There is no theme toggle.
-- One compact top bar row: logo on the leading side, account menu on the trailing side. On narrow screens, navigation collapses into a menu.
+- One compact top bar row: logo on the leading side, account menu on the trailing side. Signed-in identity and Sign out sit inside the account menu. On narrow screens, navigation collapses into a menu.
+- Sign-in screens use a reduced shell with the logo only.
 - One clear primary action per screen, shown as a filled button.
 - Minimum touch target 48px. Text fields use 16px text.
 - Mobile web first: check every screen at about 390px and 1280px wide, and attach screenshots to UI pull requests.
@@ -40,7 +42,8 @@ The UI language is [ADR 0005](adr-0005-ui-language.md).
 ## Consequences
 
 - Feature screens use the tokens in `src/lately-web/src/index.css` and the list in `docs/design/tokens.md`.
-- The rest of issue [#42](https://github.com/isaac-world/lately/issues/42) is still open: the account menu, the reduced sign-in shell, and the remaining type, spacing, radius, and touch-target tokens.
+- Feature screens use the app shell from issue [#42](https://github.com/isaac-world/lately/issues/42): the top bar, account menu, routing layout, reduced sign-in shell, and shared loading, empty, and error states.
+- Authentication is not implemented. The account menu can show a signed-in name and Sign out when a later accounts change sets that name. Until then it shows that the visitor is not signed in.
 - UI pull requests include screenshots at about 390px and 1280px wide.
 - Do not add a component library to speed up a screen. Extend the tokens instead.
 - Sendify code, brand colors, and token values stay out of this repository.

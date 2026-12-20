@@ -61,7 +61,7 @@ npm install
 npm run dev
 ```
 
-Vite prints the local URL. The page shows the Fresh arc logo in the top bar, the Lately name, and a short description.
+Vite prints the local URL. The page uses the app shell: Fresh arc logo, account menu, and Dusk colors in light or dark appearance.
 
 ## Checks
 

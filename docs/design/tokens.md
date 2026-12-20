@@ -1,6 +1,6 @@
 # Design tokens
 
-Lately's Dusk palette, type, and Fresh arc logo. Tokens live once in [`src/lately-web/src/index.css`](../../src/lately-web/src/index.css). Components use the Tailwind names below. Do not put raw hex values in components.
+Lately's Dusk palette, type, spacing, radii, and Fresh arc logo. Tokens live once in [`src/lately-web/src/index.css`](../../src/lately-web/src/index.css). Components use the Tailwind names below. Do not put raw hex values in components.
 
 Samir approved this brand slice for issue [#42](https://github.com/isaac-world/lately/issues/42): palette **Dusk**, headlines **Bricolage Grotesque**, body **Figtree**, logo mark **Fresh arc**.
 
@@ -50,13 +50,29 @@ Every text and status color meets AA on both `bg` and `surface`. `accent-contras
 
 ## Type
 
-| Role | Family | Size | Weight |
-| --- | --- | --- | --- |
-| Display / headlines | Bricolage Grotesque (`font-display`) | Screen titles | 600 |
-| Body | Figtree (`font-sans`) | 16px (`text-base`) | 400 |
-| Wordmark | Bricolage Grotesque | Top bar | 600 |
+| Role | Tailwind | Family | Size | Weight |
+| --- | --- | --- | --- | --- |
+| Title | `text-title`, `font-display` | Bricolage Grotesque | 28px | 600 |
+| Body | `text-body`, `font-sans` | Figtree | 16px | 400 |
+| Label | `text-label` | Figtree | 14px | 600 |
+| Wordmark | Top bar | Bricolage Grotesque | Top bar | 600 |
 
-Both families are self-hosted with `@fontsource` packages under the SIL Open Font License. The app does not load fonts from an external CDN.
+Body text and text fields use 16px so mobile browsers do not zoom on focus. Both families are self-hosted with `@fontsource` packages under the SIL Open Font License. The app does not load fonts from an external CDN.
+
+## Spacing
+
+The spacing scale is 4px. Tailwind's default `--spacing` is `0.25rem`, so `p-1` is 4px, `p-2` is 8px, and so on.
+
+| Token | Tailwind | Value | Use |
+| --- | --- | --- | --- |
+| `touch` | `min-h-touch`, `min-w-touch` | 48px | Minimum touch target |
+
+## Radius
+
+| Token | Tailwind | Value | Use |
+| --- | --- | --- | --- |
+| `field` | `rounded-field` | 12px | Text fields, menus, sheets |
+| `button` | `rounded-button` | 20px | Buttons |
 
 ## Logo
 
@@ -78,3 +94,9 @@ Files in `src/lately-web/public`:
 | `favicon.svg` | Icon; switches with `prefers-color-scheme` |
 
 The top-bar logo uses the light and dark files with `dark:`. The wordmark images have `alt="Lately"`.
+
+## App shell
+
+The signed-in layout is one compact top bar row: logo on the leading side, account menu on the trailing side. On narrow screens, primary navigation collapses into a Menu button so the bar stays one row. Sign-in uses a reduced shell with the logo only.
+
+Shared list states live in `LoadingState`, `EmptyState`, and `ErrorState`. Layout uses CSS logical properties (`ms-`, `me-`, `ps-`, `pe-`, `start`, `end`).
