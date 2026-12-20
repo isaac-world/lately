@@ -15,7 +15,7 @@ Lately v1 uses this stack:
 - API: C# / ASP.NET Core on the latest .NET LTS (.NET 10). Clean Architecture, in dependency order: Domain, Application, Infrastructure, Api. The projects are `Lately.Domain`, `Lately.Application`, `Lately.Infrastructure`, and `Lately.Api`.
 - API style: RESTful JSON under `/api/v1/`.
 - Web: React + TypeScript, built with Vite. Tailwind CSS, Zustand, React Router v6, and TanStack Query. This web app is Lately v1.
-- Database: PostgreSQL with EF Core and code-first migrations. The first migration waits for a real model. `LatelyDbContext` has no entities yet.
+- Database: PostgreSQL with EF Core and code-first migrations. The first migration stores User and Profile ([ERD](erd.md)).
 - Local development: Docker Compose for PostgreSQL.
 - CI: GitHub Actions on pull requests (issue [#13](https://github.com/isaac-world/lately/issues/13)).
 - Job runner: Hangfire is planned for later jobs, including auto-expire. It is not wired, and it is not a package in the repo. The expire window stays open ([#11](https://github.com/isaac-world/lately/issues/11)).

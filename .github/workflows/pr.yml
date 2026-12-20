@@ -34,6 +34,22 @@ jobs:
   backend-tests:
     name: backend tests
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: lately
+          POSTGRES_PASSWORD: lately
+          POSTGRES_DB: lately
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lately -d lately"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      ConnectionStrings__DefaultConnection: Host=localhost;Port=5432;Database=lately;Username=lately;Password=lately
     steps:
       - uses: actions/checkout@v4
 

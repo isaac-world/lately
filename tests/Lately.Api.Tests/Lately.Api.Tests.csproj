@@ -21,6 +21,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Lately.Api\Lately.Api.csproj" />
+    <ProjectReference Include="..\..\src\Lately.Domain\Lately.Domain.csproj" />
+    <ProjectReference Include="..\..\src\Lately.Infrastructure\Lately.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

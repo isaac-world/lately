@@ -4,13 +4,13 @@ Lately is a social app where friends share what they are watching, reading, play
 
 Media types: music, movies, TV series, games, and books.
 
-This repository is the v1 scaffold: an ASP.NET Core API, a React web app, and local PostgreSQL. Accounts, profiles, follow, search, and auto-expire are not implemented yet.
+This repository is the v1 scaffold: an ASP.NET Core API, a React web app, and local PostgreSQL. The User and Profile model is stored. Sign-up, sign-in, profile screens, follow, search, and auto-expire are not implemented yet.
 
 Project instructions are in [AGENTS.md](AGENTS.md).
 
 ## Docs
 
-- [Architecture](docs/architecture/README.md) — ADRs, C4 diagrams, the planned data-model sketch, and the guide index
+- [Architecture](docs/architecture/README.md) — ADRs, C4 diagrams, the data model, and the guide index
 - [Local development](docs/guides/local-development.md)
 - [Onboarding](docs/guides/onboarding.md)
 - [Deployment](docs/guides/deployment.md)
@@ -19,7 +19,7 @@ Project instructions are in [AGENTS.md](AGENTS.md).
 
 - API: C# / ASP.NET Core on .NET 10 (LTS), Clean Architecture
 - Web: React, TypeScript, Vite, Tailwind CSS, Zustand, React Router v6, TanStack Query
-- Database: PostgreSQL with EF Core. Add the first code-first migration when there is a real model.
+- Database: PostgreSQL with EF Core. The first migration stores User and Profile.
 - Local database: Docker Compose
 - CI: GitHub Actions on pull requests
 - Planned job runner: Hangfire, not wired yet

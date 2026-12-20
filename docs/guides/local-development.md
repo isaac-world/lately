@@ -24,7 +24,13 @@ Host=localhost;Port=5432;Database=lately;Username=lately;Password=lately
 
 `dotnet run` reads the Development connection string. Set `ConnectionStrings__DefaultConnection` to override it. Do not commit a real `.env` file.
 
-`LatelyDbContext` connects with that string. It has no entities and no migrations yet.
+`LatelyDbContext` connects with that string. Apply the User and Profile migration before working with accounts:
+
+```bash
+dotnet ef database update --project src/Lately.Infrastructure --startup-project src/Lately.Api
+```
+
+The design-time factory uses `ConnectionStrings__DefaultConnection` when it is set, otherwise the local connection string above.
 
 ## API
 

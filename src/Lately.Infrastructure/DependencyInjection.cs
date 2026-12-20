@@ -1,5 +1,7 @@
+using Lately.Domain.Users;
 using Lately.Infrastructure.Persistence;
 
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -24,6 +26,15 @@ public static class DependencyInjection
 
         services.AddDbContext<LatelyDbContext>(options =>
             options.UseNpgsql(connectionString));
+
+        services
+            .AddIdentityCore<User>(options =>
+            {
+                options.User.RequireUniqueEmail = true;
+                options.SignIn.RequireConfirmedAccount = false;
+            })
+            .AddRoles<IdentityRole<Guid>>()
+            .AddEntityFrameworkStores<LatelyDbContext>();
 
         return services;
     }
