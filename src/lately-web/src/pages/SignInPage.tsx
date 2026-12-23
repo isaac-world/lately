@@ -126,7 +126,7 @@ export function SignInPage() {
         Need an account?{' '}
         <Link
           to="/create-account"
-          className="inline-flex min-h-touch items-center text-accent underline-offset-2 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="inline-flex min-h-touch items-center text-accent underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           Create an account
         </Link>
