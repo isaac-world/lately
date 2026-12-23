@@ -1,11 +1,16 @@
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { useEffect, useId, useRef } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { signOut } from '../api/session.ts'
 import { useDismissableMenu } from '../hooks/useDismissableMenu.ts'
-import { useShellStore } from '../shellStore.ts'
+import { sessionQueryKey, useSession } from '../hooks/useSession.ts'
+
+const menuItemClassName =
+  'flex min-h-touch w-full items-center rounded-field px-3 text-start text-body text-text hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent'
 
 export function AccountMenu() {
-  const accountName = useShellStore((state) => state.accountName)
-  const setAccountName = useShellStore((state) => state.setAccountName)
+  const sessionQuery = useSession()
+  const queryClient = useQueryClient()
   const navigate = useNavigate()
   const menuId = useId()
   const firstItemRef = useRef<HTMLElement | null>(null)
@@ -14,6 +19,14 @@ export function AccountMenu() {
     firstItemRef.current = node
   }
   const { open, setOpen, containerRef, buttonRef } = useDismissableMenu()
+
+  const signOutMutation = useMutation({
+    mutationFn: signOut,
+    onSuccess: async () => {
+      queryClient.setQueryData(sessionQueryKey, null)
+      await queryClient.invalidateQueries({ queryKey: sessionQueryKey })
+    },
+  })
 
   useEffect(() => {
     if (open) {
@@ -26,11 +39,18 @@ export function AccountMenu() {
     buttonRef.current?.focus()
   }
 
-  function signOut() {
-    setAccountName(null)
+  async function onSignOut() {
+    await signOutMutation.mutateAsync()
     closeMenu()
     navigate('/sign-in')
   }
+
+  const session = sessionQuery.data
+  const identityLabel = session
+    ? session.displayName
+    : sessionQuery.isPending
+      ? 'Checking account'
+      : 'Not signed in'
 
   return (
     <div className="relative" ref={containerRef}>
@@ -52,29 +72,50 @@ export function AccountMenu() {
           aria-label="Account"
           className="absolute end-0 z-20 mt-2 min-w-56 rounded-field border border-border bg-surface p-2"
         >
-          <p className="px-3 py-2 text-label text-muted" role="presentation">
-            {accountName ?? 'Not signed in'}
+          <p
+            className={`px-3 py-2 ${session ? 'text-body text-text' : 'text-label text-muted'}`}
+            role="presentation"
+          >
+            {identityLabel}
           </p>
-          {accountName ? (
-            <button
-              ref={setFirstItem}
-              type="button"
-              role="menuitem"
-              className="flex min-h-touch w-full items-center rounded-field px-3 text-start text-body text-text hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              onClick={signOut}
-            >
-              Sign out
-            </button>
+          {session ? (
+            <>
+              <p className="px-3 pb-2 text-label text-muted" role="presentation">
+                @{session.handle}
+              </p>
+              <button
+                ref={setFirstItem}
+                type="button"
+                role="menuitem"
+                className={menuItemClassName}
+                disabled={signOutMutation.isPending}
+                onClick={() => {
+                  void onSignOut()
+                }}
+              >
+                {signOutMutation.isPending ? 'Signing out' : 'Sign out'}
+              </button>
+            </>
           ) : (
-            <Link
-              ref={setFirstItem}
-              to="/sign-in"
-              role="menuitem"
-              className="flex min-h-touch w-full items-center rounded-field px-3 text-body text-text hover:bg-bg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-              onClick={closeMenu}
-            >
-              Sign in
-            </Link>
+            <>
+              <Link
+                ref={setFirstItem}
+                to="/sign-in"
+                role="menuitem"
+                className={menuItemClassName}
+                onClick={closeMenu}
+              >
+                Sign in
+              </Link>
+              <Link
+                to="/create-account"
+                role="menuitem"
+                className={menuItemClassName}
+                onClick={closeMenu}
+              >
+                Create account
+              </Link>
+            </>
           )}
         </div>
       ) : null}
