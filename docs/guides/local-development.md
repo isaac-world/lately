@@ -45,8 +45,11 @@ The API listens on http://localhost:5080.
 - `GET /health`
 - `GET /api/v1/health` returns a JSON body whose status is `ok`
 - `POST /api/v1/accounts` creates an email-and-password account and a matching profile. The JSON body is `email`, `password`, `displayName`, and `handle`. A successful create and a duplicate email both return `202` with the same message, so the response does not say whether the email already exists. A taken handle returns `409`. Invalid fields return `400`.
+- `POST /api/v1/session` signs in with `email` and `password`. Success sets an HTTP-only `Lately.Auth` cookie with `SameSite=Lax` and returns the signed-in `userId`, `displayName`, and `handle`. Unknown email and wrong password both return `401` with the same message.
+- `GET /api/v1/session` returns the current session, or `401` when signed out.
+- `DELETE /api/v1/session` signs out and clears the cookie.
 
-In Development, the API allows the Vite origin `http://localhost:5173`.
+In Development, the API allows the Vite origins `http://localhost:5173` and `http://127.0.0.1:5173`, including credentialed requests. The auth cookie is not marked `Secure` on plain HTTP in Development. Outside Development the cookie is `Secure`.
 
 ## Web
 
@@ -56,7 +59,7 @@ npm install
 npm run dev
 ```
 
-Vite prints the local URL. The page uses the app shell: Fresh arc logo on the leading side of the top bar, account menu on the trailing side, and a reduced logo-only shell on `/sign-in` and `/create-account`. Colors follow the Dusk tokens in light or dark appearance. The Vite dev server proxies `/api` to http://localhost:5080, so start the API before creating an account from the web app. Email registration is on `/create-account`. Sign-in itself is not implemented.
+Vite prints the local URL. The page uses the app shell: Fresh arc logo on the leading side of the top bar, account menu on the trailing side, and a reduced logo-only shell on `/sign-in` and `/create-account`. Colors follow the Dusk tokens in light or dark appearance. The Vite dev server proxies `/api` to http://localhost:5080, so start the API before creating an account or signing in from the web app. Email registration is on `/create-account`. Email-and-password sign-in is on `/sign-in`. After sign-in, the account menu shows the display name and handle, and Sign out.
 
 | Script | What it does |
 | --- | --- |

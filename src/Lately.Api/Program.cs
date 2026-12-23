@@ -3,7 +3,7 @@ using Lately.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddInfrastructure(builder.Configuration);
+builder.Services.AddInfrastructure(builder.Configuration, builder.Environment);
 builder.Services.AddHealthChecks();
 builder.Services.AddCors(options =>
 {
@@ -14,7 +14,8 @@ builder.Services.AddCors(options =>
                 "http://localhost:5173",
                 "http://127.0.0.1:5173")
             .AllowAnyHeader()
-            .AllowAnyMethod());
+            .AllowAnyMethod()
+            .AllowCredentials());
 });
 
 var app = builder.Build();
@@ -23,6 +24,9 @@ if (app.Environment.IsDevelopment())
 {
     app.UseCors("LocalWeb");
 }
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapHealthChecks("/health");
 app.MapGet("/api/v1/health", () => Results.Ok(new { status = "ok" }));
