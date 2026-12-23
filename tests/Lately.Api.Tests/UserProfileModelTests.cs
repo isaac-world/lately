@@ -10,7 +10,8 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace Lately.Api.Tests;
 
-public class UserProfileModelTests : IClassFixture<PostgresFixture>
+[Collection(PostgresCollection.Name)]
+public class UserProfileModelTests
 {
     private static readonly DateTimeOffset CreatedAt =
         new(2026, 12, 20, 12, 0, 0, TimeSpan.Zero);

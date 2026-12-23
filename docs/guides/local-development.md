@@ -44,6 +44,9 @@ The API listens on http://localhost:5080.
 
 - `GET /health`
 - `GET /api/v1/health` returns a JSON body whose status is `ok`
+- `POST /api/v1/accounts` creates an email-and-password account and a matching profile. The JSON body is `email`, `password`, `displayName`, and `handle`. A successful create and a duplicate email both return `202` with the same message, so the response does not say whether the email already exists. A taken handle returns `409`. Invalid fields return `400`.
+
+In Development, the API allows the Vite origin `http://localhost:5173`.
 
 ## Web
 
@@ -53,7 +56,7 @@ npm install
 npm run dev
 ```
 
-Vite prints the local URL. The page uses the app shell: Fresh arc logo on the leading side of the top bar, account menu on the trailing side, and a reduced logo-only shell on `/sign-in`. Colors follow the Dusk tokens in light or dark appearance. Sign-in itself is not implemented.
+Vite prints the local URL. The page uses the app shell: Fresh arc logo on the leading side of the top bar, account menu on the trailing side, and a reduced logo-only shell on `/sign-in` and `/create-account`. Colors follow the Dusk tokens in light or dark appearance. The Vite dev server proxies `/api` to http://localhost:5080, so start the API before creating an account from the web app. Email registration is on `/create-account`. Sign-in itself is not implemented.
 
 | Script | What it does |
 | --- | --- |

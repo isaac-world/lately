@@ -4,7 +4,7 @@ Lately is a social app where friends share what they are watching, reading, play
 
 Media types: music, movies, TV series, games, and books.
 
-This repository is the v1 scaffold: an ASP.NET Core API, a React web app, and local PostgreSQL. The User and Profile model is stored. Sign-up, sign-in, profile screens, follow, search, and auto-expire are not implemented yet.
+This repository is the v1 scaffold: an ASP.NET Core API, a React web app, and local PostgreSQL. The User and Profile model is stored. Email-and-password registration is available. Google and Apple sign-up, sign-in, profile screens, follow, search, and auto-expire are not implemented yet.
 
 Project instructions are in [AGENTS.md](AGENTS.md).
 
@@ -52,6 +52,7 @@ The API listens on http://localhost:5080.
 
 - `GET /health`
 - `GET /api/v1/health`
+- `POST /api/v1/accounts`
 
 ## Web
 
@@ -61,7 +62,7 @@ npm install
 npm run dev
 ```
 
-Vite prints the local URL. The page uses the app shell: Fresh arc logo, account menu, and Dusk colors in light or dark appearance.
+Vite prints the local URL. The page uses the app shell: Fresh arc logo, account menu, and Dusk colors in light or dark appearance. Create an account at `/create-account`. The Vite dev server proxies `/api` to the API on port 5080.
 
 ## Checks
 

@@ -43,7 +43,7 @@ The UI language is [ADR 0005](adr-0005-ui-language.md).
 
 - Feature screens use the tokens in `src/lately-web/src/index.css` and the list in `docs/design/tokens.md`.
 - Feature screens use the app shell from issue [#42](https://github.com/isaac-world/lately/issues/42): the top bar, account menu, routing layout, reduced sign-in shell, and shared loading, empty, and error states.
-- Authentication is not implemented. The account menu can show a signed-in name and Sign out when a later accounts change sets that name. Until then it shows that the visitor is not signed in.
+- Email-and-password registration is on `/create-account`, using the reduced logo-only shell. Sign-in is not implemented. The account menu can show a signed-in name and Sign out when a later accounts change sets that name. Until then it shows that the visitor is not signed in.
 - UI pull requests include screenshots at about 390px and 1280px wide.
 - Do not add a component library to speed up a screen. Extend the tokens instead.
 - Sendify code, brand colors, and token values stay out of this repository.

@@ -1,4 +1,6 @@
+using Lately.Application.Accounts;
 using Lately.Domain.Users;
+using Lately.Infrastructure.Identity;
 using Lately.Infrastructure.Persistence;
 
 using Microsoft.AspNetCore.Identity;
@@ -32,9 +34,16 @@ public static class DependencyInjection
             {
                 options.User.RequireUniqueEmail = true;
                 options.SignIn.RequireConfirmedAccount = false;
+                options.Password.RequiredLength = PasswordRules.MinLength;
+                options.Password.RequireDigit = true;
+                options.Password.RequireLowercase = true;
+                options.Password.RequireUppercase = true;
+                options.Password.RequireNonAlphanumeric = false;
             })
             .AddRoles<IdentityRole<Guid>>()
             .AddEntityFrameworkStores<LatelyDbContext>();
+
+        services.AddScoped<IAccountRegistration, AccountRegistration>();
 
         return services;
     }
