@@ -46,7 +46,13 @@ public sealed class PostgresFixture : IAsyncLifetime
         if (exists is null)
         {
             command.CommandText = $"CREATE DATABASE {databaseName}";
-            await command.ExecuteNonQueryAsync();
+            try
+            {
+                await command.ExecuteNonQueryAsync();
+            }
+            catch (PostgresException exception) when (exception.SqlState == PostgresErrorCodes.DuplicateDatabase)
+            {
+            }
         }
     }
 

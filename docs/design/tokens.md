@@ -97,6 +97,6 @@ The top-bar logo uses the light and dark files with `dark:`. The wordmark images
 
 ## App shell
 
-The signed-in layout is one compact top bar row: logo on the leading side, account menu on the trailing side. On narrow screens, primary navigation collapses into a Menu button so the bar stays one row. Sign-in uses a reduced shell with the logo only.
+The signed-in layout is one compact top bar row: logo on the leading side, account menu on the trailing side. On narrow screens, primary navigation collapses into a Menu button so the bar stays one row. Sign-in and create-account use a reduced shell with the logo only.
 
 Shared list states live in `LoadingState`, `EmptyState`, and `ErrorState`. Layout uses CSS logical properties (`ms-`, `me-`, `ps-`, `pe-`, `start`, `end`).

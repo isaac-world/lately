@@ -14,6 +14,11 @@ const SignInPage = lazy(async () => {
   return { default: module.SignInPage }
 })
 
+const CreateAccountPage = lazy(async () => {
+  const module = await import('./pages/CreateAccountPage.tsx')
+  return { default: module.CreateAccountPage }
+})
+
 const NotFoundPage = lazy(async () => {
   const module = await import('./pages/NotFoundPage.tsx')
   return { default: module.NotFoundPage }
@@ -31,6 +36,7 @@ export default function App() {
       <Routes>
         <Route element={<AuthShell />}>
           <Route path="/sign-in" element={<SignInPage />} />
+          <Route path="/create-account" element={<CreateAccountPage />} />
         </Route>
         <Route element={<AppShell />}>
           <Route path="/" element={<HomePage />} />
