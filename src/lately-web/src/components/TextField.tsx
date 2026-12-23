@@ -31,7 +31,7 @@ export function TextField({
         className={`min-h-touch w-full border border-border-strong bg-surface px-3 text-body text-text ${className ?? ''}`}
         {...props}
       />
-      {hint ? (
+      {hint && !error ? (
         <p id={hintId} className="text-label text-muted">
           {hint}
         </p>

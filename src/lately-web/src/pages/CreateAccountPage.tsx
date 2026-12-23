@@ -1,7 +1,7 @@
 import { useMutation } from '@tanstack/react-query'
 import { type FormEvent, useId, useState } from 'react'
 import { registerAccount } from '../api/accounts.ts'
-import { Button } from '../components/Button.tsx'
+import { Button, ButtonLink } from '../components/Button.tsx'
 import { EmptyState } from '../components/EmptyState.tsx'
 import { ErrorState } from '../components/ErrorState.tsx'
 import { LoadingState } from '../components/LoadingState.tsx'
@@ -83,7 +83,7 @@ export function CreateAccountPage() {
       email: email.trim(),
       password,
       displayName: displayName.trim(),
-      handle: handle.trim(),
+      handle: handle.trim().toLowerCase(),
     })
 
     if (result.kind === 'accepted') {
@@ -111,6 +111,7 @@ export function CreateAccountPage() {
         headingLevel="h1"
         title="Create an account"
         description={acceptedMessage}
+        action={<ButtonLink to="/">Back to home</ButtonLink>}
       />
     )
   }
