@@ -80,6 +80,19 @@ public sealed class AccountSession : IAccountSession
 
     public async Task<SessionSnapshot?> GetCurrentAsync(CancellationToken cancellationToken)
     {
+        var userId = await GetCurrentUserIdAsync(cancellationToken);
+        if (userId is null)
+        {
+            return null;
+        }
+
+        return await LoadSessionAsync(userId.Value, cancellationToken);
+    }
+
+    public async Task<Guid?> GetCurrentUserIdAsync(CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+
         var principal = _httpContextAccessor.HttpContext?.User;
         if (principal?.Identity?.IsAuthenticated != true)
         {
@@ -87,12 +100,7 @@ public sealed class AccountSession : IAccountSession
         }
 
         var user = await _userManager.GetUserAsync(principal);
-        if (user is null)
-        {
-            return null;
-        }
-
-        return await LoadSessionAsync(user.Id, cancellationToken);
+        return user?.Id;
     }
 
     private async Task<SessionSnapshot?> LoadSessionAsync(

@@ -1,4 +1,5 @@
 using Lately.Api.Accounts;
+using Lately.Api.Profiles;
 using Lately.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -31,6 +32,7 @@ app.UseAuthorization();
 app.MapHealthChecks("/health");
 app.MapGet("/api/v1/health", () => Results.Ok(new { status = "ok" }));
 app.MapAccountEndpoints();
+app.MapProfileEndpoints();
 
 app.Run();
 

@@ -25,4 +25,4 @@ C4Container
     Rel(api, email, "Signs in with")
 ```
 
-API routes today are `GET /health`, `GET /api/v1/health`, `POST /api/v1/accounts`, `POST /api/v1/session`, `GET /api/v1/session`, and `DELETE /api/v1/session`. Deployment of these containers is not decided. See [Deployment](../guides/deployment.md).
+API routes today are `GET /health`, `GET /api/v1/health`, `POST /api/v1/accounts`, `POST /api/v1/session`, `GET /api/v1/session`, `DELETE /api/v1/session`, `GET /api/v1/profile`, and `PUT /api/v1/profile`. Deployment of these containers is not decided. See [Deployment](../guides/deployment.md).
