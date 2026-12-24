@@ -10,7 +10,7 @@ C4Container
     Person(member, "Member", "Adds items and follows other people.")
     Container(web, "Web app", "React, TypeScript, Vite", "Lately v1 UI: Tailwind, Zustand, React Router v6, TanStack Query.")
     Container(api, "API", "ASP.NET Core, .NET 10", "REST JSON under /api/v1/.")
-    ContainerDb(db, "Database", "PostgreSQL", "Users and profiles. Follows and items come later.")
+    ContainerDb(db, "Database", "PostgreSQL", "Users, profiles, and follows. Items come later.")
     Container(jobs, "Job runner", "Hangfire, planned", "Later jobs, including auto-expire. Not wired.")
     System_Ext(google, "Google", "Sign-in provider.")
     System_Ext(apple, "Apple", "Sign-in provider.")
@@ -25,4 +25,4 @@ C4Container
     Rel(api, email, "Signs in with")
 ```
 
-API routes today are `GET /health`, `GET /api/v1/health`, `POST /api/v1/accounts`, `POST /api/v1/session`, `GET /api/v1/session`, `DELETE /api/v1/session`, `GET /api/v1/profile`, and `PUT /api/v1/profile`. Deployment of these containers is not decided. See [Deployment](../guides/deployment.md).
+API routes today are `GET /health`, `GET /api/v1/health`, `POST /api/v1/accounts`, `POST /api/v1/session`, `GET /api/v1/session`, `DELETE /api/v1/session`, `GET /api/v1/profile`, `PUT /api/v1/profile`, `GET /api/v1/profiles/{handle}`, `PUT /api/v1/follows/{handle}`, `DELETE /api/v1/follows/{handle}`, and `GET /api/v1/follows`. Deployment of these containers is not decided. See [Deployment](../guides/deployment.md).

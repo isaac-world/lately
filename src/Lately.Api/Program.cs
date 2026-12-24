@@ -1,4 +1,5 @@
 using Lately.Api.Accounts;
+using Lately.Api.Follows;
 using Lately.Api.Profiles;
 using Lately.Infrastructure;
 
@@ -33,6 +34,7 @@ app.MapHealthChecks("/health");
 app.MapGet("/api/v1/health", () => Results.Ok(new { status = "ok" }));
 app.MapAccountEndpoints();
 app.MapProfileEndpoints();
+app.MapFollowEndpoints();
 
 app.Run();
 

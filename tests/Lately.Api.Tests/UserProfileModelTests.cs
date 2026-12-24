@@ -70,6 +70,7 @@ public class UserProfileModelTests
         Assert.Contains("user_roles", tables);
         Assert.Contains("role_claims", tables);
         Assert.Contains("profiles", tables);
+        Assert.Contains("follows", tables);
     }
 
     [Fact]
@@ -157,6 +158,7 @@ public class UserProfileModelTests
         await migrator.MigrateAsync();
         Assert.True(await TableExistsAsync(context, "users"));
         Assert.True(await TableExistsAsync(context, "profiles"));
+        Assert.True(await TableExistsAsync(context, "follows"));
     }
 
     private LatelyDbContext CreateMigrationContext()

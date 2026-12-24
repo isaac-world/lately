@@ -24,7 +24,7 @@ Host=localhost;Port=5432;Database=lately;Username=lately;Password=lately
 
 `dotnet run` reads the Development connection string. Set `ConnectionStrings__DefaultConnection` to override it. Do not commit a real `.env` file.
 
-`LatelyDbContext` connects with that string. Apply the User and Profile migration before working with accounts:
+`LatelyDbContext` connects with that string. Apply the User, Profile, and Follow migrations before working with accounts:
 
 ```bash
 dotnet ef database update --project src/Lately.Infrastructure --startup-project src/Lately.Api
@@ -50,6 +50,10 @@ The API listens on http://localhost:5080.
 - `DELETE /api/v1/session` signs out and clears the cookie.
 - `GET /api/v1/profile` returns the signed-in user's `displayName`, `handle`, `bio`, `createdAt`, and `updatedAt`. Signed-out requests return `401`. A signed-in user with no profile row yet gets `404`.
 - `PUT /api/v1/profile` saves `displayName`, `handle`, and optional `bio` for the signed-in user. It updates the existing profile, or creates one if none exists. Invalid fields return `400`. A handle taken by another user returns `409`. Keeping your own handle succeeds. Signed-out requests return `401`.
+- `PUT /api/v1/follows/{handle}` follows that profile immediately. Success and a duplicate follow both return `204`. Signed-out requests return `401`. An unknown handle returns `404`. Following yourself returns `400`.
+- `DELETE /api/v1/follows/{handle}` unfollows that profile. Success and a duplicate unfollow both return `204`. Signed-out requests return `401`. An unknown handle returns `404`.
+- `GET /api/v1/follows` returns the signed-in user's following list as `handle` and `displayName`. Signed-out requests return `401`.
+- `GET /api/v1/profiles/{handle}` returns that profile when the viewer is the owner or a follower. Signed-out requests return `401`. An unknown handle returns `404`. A signed-in non-follower gets `403`.
 
 In Development, the API allows the Vite origins `http://localhost:5173` and `http://127.0.0.1:5173`, including credentialed requests. The auth cookie is not marked `Secure` on plain HTTP in Development. Outside Development the cookie is `Secure`.
 
