@@ -22,6 +22,28 @@ namespace Lately.Infrastructure.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Lately.Domain.Follows.Follow", b =>
+                {
+                    b.Property<Guid>("FollowerUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("FollowedUserId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.HasKey("FollowerUserId", "FollowedUserId");
+
+                    b.HasIndex("FollowedUserId")
+                        .HasDatabaseName("ix_follows_followed_user_id");
+
+                    b.ToTable("follows", null, t =>
+                        {
+                            t.HasCheckConstraint("ck_follows_no_self_follow", "\"FollowerUserId\" <> \"FollowedUserId\"");
+                        });
+                });
+
             modelBuilder.Entity("Lately.Domain.Profiles.Profile", b =>
                 {
                     b.Property<Guid>("Id")
@@ -265,6 +287,21 @@ namespace Lately.Infrastructure.Persistence.Migrations
                     b.HasKey("UserId", "LoginProvider", "Name");
 
                     b.ToTable("user_tokens", (string)null);
+                });
+
+            modelBuilder.Entity("Lately.Domain.Follows.Follow", b =>
+                {
+                    b.HasOne("Lately.Domain.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("FollowedUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Lately.Domain.Users.User", null)
+                        .WithMany()
+                        .HasForeignKey("FollowerUserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Lately.Domain.Profiles.Profile", b =>

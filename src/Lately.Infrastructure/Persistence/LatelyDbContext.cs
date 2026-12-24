@@ -1,3 +1,4 @@
+using Lately.Domain.Follows;
 using Lately.Domain.Profiles;
 using Lately.Domain.Users;
 
@@ -15,6 +16,8 @@ public class LatelyDbContext : IdentityDbContext<User, IdentityRole<Guid>, Guid>
     }
 
     public DbSet<Profile> Profiles => Set<Profile>();
+
+    public DbSet<Follow> Follows => Set<Follow>();
 
     protected override void OnModelCreating(ModelBuilder builder)
     {

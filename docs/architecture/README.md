@@ -21,7 +21,7 @@ Diagrams use Mermaid in Markdown. A new decision goes in `adr-NNNN-title.md` and
 | --- | --- |
 | [C4 context](c4-context.md) | Members, Lately, and the sign-in providers |
 | [C4 containers](c4-containers.md) | Web app, API, PostgreSQL, and the future job runner |
-| [Entity-relationship diagram](erd.md) | Stored User and Profile schema, plus planned Follow and Item |
+| [Entity-relationship diagram](erd.md) | Stored User, Profile, and Follow schema, plus planned Item |
 
 ## Design
 
@@ -33,7 +33,7 @@ Diagrams use Mermaid in Markdown. A new decision goes in `adr-NNNN-title.md` and
 
 | Doc | What it covers |
 | --- | --- |
-| [Local development](../guides/local-development.md) | Docker Compose Postgres, migrations, `Lately.slnx`, the web app, account and profile routes, and health endpoints |
+| [Local development](../guides/local-development.md) | Docker Compose Postgres, migrations, `Lately.slnx`, the web app, account, profile, and follow routes, and health endpoints |
 | [Onboarding](../guides/onboarding.md) | Repository layout, GitHub Flow, commits, and who merges |
 | [Deployment](../guides/deployment.md) | Deployment is not decided. Pull-request CI is `.github/workflows/pr.yml`. No host is named |
 

@@ -4,7 +4,7 @@ Lately is a social app where friends share what they are watching, reading, play
 
 Media types: music, movies, TV series, games, and books.
 
-This repository is the v1 scaffold: an ASP.NET Core API, a React web app, and local PostgreSQL. The User and Profile model is stored. Email-and-password registration and sign-in are available, and a signed-in user can set up and edit their profile. Google and Apple sign-up and sign-in, follow, search, and auto-expire are not implemented yet.
+This repository is the v1 scaffold: an ASP.NET Core API, a React web app, and local PostgreSQL. The User, Profile, and Follow model is stored. Email-and-password registration and sign-in are available, a signed-in user can set up and edit their profile, and a signed-in user can follow and unfollow another user. Profile visibility is checked from that follow relationship. Google and Apple sign-up and sign-in, search, auto-expire, and the follow UI are not implemented yet.
 
 Project instructions are in [AGENTS.md](AGENTS.md).
 
@@ -19,7 +19,7 @@ Project instructions are in [AGENTS.md](AGENTS.md).
 
 - API: C# / ASP.NET Core on .NET 10 (LTS), Clean Architecture
 - Web: React, TypeScript, Vite, Tailwind CSS, Zustand, React Router v6, TanStack Query
-- Database: PostgreSQL with EF Core. The first migration stores User and Profile.
+- Database: PostgreSQL with EF Core. Migrations store User, Profile, and Follow.
 - Local database: Docker Compose
 - CI: GitHub Actions on pull requests
 - Planned job runner: Hangfire, not wired yet
@@ -58,6 +58,10 @@ The API listens on http://localhost:5080.
 - `DELETE /api/v1/session`
 - `GET /api/v1/profile`
 - `PUT /api/v1/profile`
+- `GET /api/v1/profiles/{handle}`
+- `PUT /api/v1/follows/{handle}`
+- `DELETE /api/v1/follows/{handle}`
+- `GET /api/v1/follows`
 
 ## Web
 

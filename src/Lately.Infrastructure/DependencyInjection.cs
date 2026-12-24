@@ -1,6 +1,8 @@
 using Lately.Application.Accounts;
+using Lately.Application.Follows;
 using Lately.Application.Profiles;
 using Lately.Domain.Users;
+using Lately.Infrastructure.Follows;
 using Lately.Infrastructure.Identity;
 using Lately.Infrastructure.Persistence;
 using Lately.Infrastructure.Profiles;
@@ -87,6 +89,7 @@ public static class DependencyInjection
         services.AddScoped<IAccountRegistration, AccountRegistration>();
         services.AddScoped<IAccountSession, AccountSession>();
         services.AddScoped<IProfileService, ProfileService>();
+        services.AddScoped<IFollowService, FollowService>();
 
         return services;
     }
