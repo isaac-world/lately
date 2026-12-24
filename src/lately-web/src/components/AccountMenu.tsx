@@ -83,8 +83,16 @@ export function AccountMenu() {
               <p className="px-3 pb-2 text-label text-muted" role="presentation">
                 @{session.handle}
               </p>
-              <button
+              <Link
                 ref={setFirstItem}
+                to="/profile"
+                role="menuitem"
+                className={menuItemClassName}
+                onClick={closeMenu}
+              >
+                Profile
+              </Link>
+              <button
                 type="button"
                 role="menuitem"
                 className={menuItemClassName}

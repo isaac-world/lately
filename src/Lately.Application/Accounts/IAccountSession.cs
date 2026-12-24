@@ -9,4 +9,6 @@ public interface IAccountSession
     Task SignOutAsync(CancellationToken cancellationToken);
 
     Task<SessionSnapshot?> GetCurrentAsync(CancellationToken cancellationToken);
+
+    Task<Guid?> GetCurrentUserIdAsync(CancellationToken cancellationToken);
 }

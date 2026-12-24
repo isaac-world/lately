@@ -19,7 +19,7 @@ Email sign-in uses a password.
 
 The library is ASP.NET Core Identity. Google and Apple come later as external logins on that same library. Keep operational cost low, and do not add a paid vendor.
 
-Issue [#17](https://github.com/isaac-world/lately/issues/17) stores the User and Profile model on Identity and EF Core. Sign-up, sign-in, and profile screens stay in [#14](https://github.com/isaac-world/lately/issues/14), [#15](https://github.com/isaac-world/lately/issues/15), and [#16](https://github.com/isaac-world/lately/issues/16).
+Issue [#17](https://github.com/isaac-world/lately/issues/17) stores the User and Profile model on Identity and EF Core. Email-and-password sign-up and sign-in are on `/create-account` and `/sign-in`. Profile setup and edit is on `/profile` ([#16](https://github.com/isaac-world/lately/issues/16)). Google and Apple sign-in are not built yet.
 
 ## Alternatives considered
 

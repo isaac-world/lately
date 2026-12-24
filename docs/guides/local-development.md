@@ -48,6 +48,8 @@ The API listens on http://localhost:5080.
 - `POST /api/v1/session` signs in with `email` and `password`. Success sets an HTTP-only `Lately.Auth` cookie with `SameSite=Lax` and returns the signed-in `userId`, `displayName`, and `handle`. Unknown email and wrong password both return `401` with the same message.
 - `GET /api/v1/session` returns the current session, or `401` when signed out.
 - `DELETE /api/v1/session` signs out and clears the cookie.
+- `GET /api/v1/profile` returns the signed-in user's `displayName`, `handle`, `bio`, `createdAt`, and `updatedAt`. Signed-out requests return `401`. A signed-in user with no profile row yet gets `404`.
+- `PUT /api/v1/profile` saves `displayName`, `handle`, and optional `bio` for the signed-in user. It updates the existing profile, or creates one if none exists. Invalid fields return `400`. A handle taken by another user returns `409`. Keeping your own handle succeeds. Signed-out requests return `401`.
 
 In Development, the API allows the Vite origins `http://localhost:5173` and `http://127.0.0.1:5173`, including credentialed requests. The auth cookie is not marked `Secure` on plain HTTP in Development. Outside Development the cookie is `Secure`.
 
@@ -59,7 +61,7 @@ npm install
 npm run dev
 ```
 
-Vite prints the local URL. The page uses the app shell: Fresh arc logo on the leading side of the top bar, account menu on the trailing side, and a reduced logo-only shell on `/sign-in` and `/create-account`. Colors follow the Dusk tokens in light or dark appearance. The Vite dev server proxies `/api` to http://localhost:5080, so start the API before creating an account or signing in from the web app. Email registration is on `/create-account`. Email-and-password sign-in is on `/sign-in`. After sign-in, the account menu shows the display name and handle, and Sign out.
+Vite prints the local URL. The page uses the app shell: Fresh arc logo on the leading side of the top bar, account menu on the trailing side, and a reduced logo-only shell on `/sign-in` and `/create-account`. Colors follow the Dusk tokens in light or dark appearance. The Vite dev server proxies `/api` to http://localhost:5080, so start the API before creating an account or signing in from the web app. Email registration is on `/create-account`. Email-and-password sign-in is on `/sign-in`. After sign-in, the account menu shows the display name and handle, Profile, and Sign out. Profile setup and edit is on `/profile`.
 
 | Script | What it does |
 | --- | --- |
